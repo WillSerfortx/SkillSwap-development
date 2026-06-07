@@ -34,3 +34,26 @@ To handle core business logic securely, the database relies on:
 *   **Database-Tier Logic:** Shifting transaction checks directly to MySQL Stored Procedures is highly effective for preventing race conditions and double-spending.
 *   **Virtual Economics:** Structuring borrowing limits and penalties requires careful balance to avoid inflation or deflation in a closed economy.
 *   **Auditing & Security:** Implementing real-time logging via database triggers provides robust security and tracking for user activity.
+
+
+  ##   Installation and Setup
+
+1. Download or clone the project from the GitHub repository.
+
+   ```bash
+   git clone <repository-url>
+   ```
+
+2. Extract the project files (if downloaded as a ZIP) and place the project folder inside the `xampp/htdocs` directory.
+
+3. Open the **XAMPP Control Panel** and start **Apache** and **MySQL**.
+
+4. Open your browser and navigate to:
+
+   ```text
+   http://localhost/project-folder-name
+   ```
+
+5. Replace `project-folder-name` with the name of the project folder.
+
+The application should now be running on your local server.
