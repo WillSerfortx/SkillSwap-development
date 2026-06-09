@@ -64,8 +64,8 @@ include __DIR__ . '/../includes/admin_header.php';
 <div class="card mb-3">
     <div class="card-header" style="border-bottom: 1px solid var(--border-light); padding-bottom: 15px;">
         <div>
-            <h2 style="color: var(--primary); font-family: var(--font-headline); font-weight: 700; margin: 0;">⚖️ Formal Disputes Center</h2>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Review complaints filed by platform users and execute ACID-compliant resolutions.</p>
+            <h2 style="color: var(--primary); font-family: var(--font-headline); font-weight: 700; margin: 0;"><i data-lucide="scale" class="lucide-sm"></i> Formal Disputes Center</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Review complaints filed by platform users and resolve them fairly.</p>
         </div>
     </div>
 
@@ -119,17 +119,17 @@ include __DIR__ . '/../includes/admin_header.php';
                                 <td style="text-align: right;">
                                     <?php if ($d['dispute_status'] === 'open'): ?>
                                         <div style="display:flex; justify-content: flex-end; gap:8px;">
-                                            <form method="POST" onsubmit="return confirm('Refund this session? The learner will get their credits back, and the provider reliability will be penalized.');">
+                                            <form method="POST" onsubmit="return confirm('Refund <?php echo htmlspecialchars(addslashes($d['requester_name'])); ?>? They will get their credits back, and <?php echo htmlspecialchars(addslashes($d['provider_name'])); ?>\'s reliability will be penalized.');">
                                                 <input type="hidden" name="action" value="resolve">
                                                 <input type="hidden" name="dispute_id" value="<?php echo $d['dispute_id']; ?>">
                                                 <input type="hidden" name="verdict" value="refund">
-                                                <button type="submit" class="btn btn-sm btn-danger">Refund Requester</button>
+                                                <button type="submit" class="btn btn-sm btn-danger">Refund Learner (<?php echo htmlspecialchars($d['requester_name']); ?>)</button>
                                             </form>
-                                            <form method="POST" onsubmit="return confirm('Pay out this session? The provider will receive the escrowed credits.');">
+                                            <form method="POST" onsubmit="return confirm('Pay out <?php echo htmlspecialchars(addslashes($d['provider_name'])); ?>? They will receive the escrowed credits.');">
                                                 <input type="hidden" name="action" value="resolve">
                                                 <input type="hidden" name="dispute_id" value="<?php echo $d['dispute_id']; ?>">
                                                 <input type="hidden" name="verdict" value="payout">
-                                                <button type="submit" class="btn btn-sm btn-success">Payout Provider</button>
+                                                <button type="submit" class="btn btn-sm btn-success">Payout Teacher (<?php echo htmlspecialchars($d['provider_name']); ?>)</button>
                                             </form>
                                         </div>
                                     <?php else: ?>
@@ -143,7 +143,7 @@ include __DIR__ . '/../includes/admin_header.php';
             </div>
         <?php else: ?>
             <div style="padding: 40px; text-align: center; color: var(--text-muted);">
-                <div style="font-size: 3rem; margin-bottom: 10px;">⚖️</div>
+                <div style="font-size: 3rem; margin-bottom: 10px;"><i data-lucide="scale" class="lucide-sm"></i></div>
                 <h3>No disputes filed yet</h3>
                 <p>Everything is running smoothly. When users file formal disputes on scheduled or under-review sessions, they will show up here.</p>
             </div>
@@ -151,4 +151,4 @@ include __DIR__ . '/../includes/admin_header.php';
     </div>
 </div>
 
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<?php include __DIR__ . '/../includes/admin_footer.php'; ?>
